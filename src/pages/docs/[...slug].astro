@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import DocsTabs from '../../components/DocsTabs.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { SITE_CONFIG } from '../../config/site';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+}
+
+const { entry } = Astro.props;
+const doc = entry.data;
+const { Content } = await render(entry);
+
+const allDocs = await getCollection('docs');
+const tabs = allDocs
+  .filter((item) => item.data.section === doc.section)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((item) => ({
+    id: item.id,
+    title: item.data.tabLabel ?? item.data.title,
+    href: `/metaspero-site/docs/${item.id}`,
+  }));
+const showTabs = tabs.length > 1;
+---
+
+<Layout title={`${doc.title} - ${SITE_CONFIG.name}`} description={doc.description}>
+  <Nav />
+
+  <main class="max-w-[800px] mx-auto px-6 py-12 sm:py-16 space-y-10">
+    <header class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
+        {doc.title}
+      </h1>
+      <p class="text-base text-zinc-600 leading-relaxed">
+        {doc.description}
+      </p>
+    </header>
+
+    {showTabs && (
+      <DocsTabs
+        tabs={tabs}
+        currentId={entry.id}
+        label={doc.section === 'compile' ? 'Compile platform' : 'Documentation sections'}
+      />
+    )}
+
+    <article class="docs-content">
+      <Content />
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

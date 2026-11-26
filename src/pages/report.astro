@@ -79,6 +79,7 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
               class="w-full px-3.5 py-2.5 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 text-zinc-800"
             >
               <option value="iOS" selected>iOS</option>
+              <option value="Android">Android</option>
               <option value="macOS">macOS</option>
             </select>
           </div>
@@ -102,7 +103,7 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
             <input
               type="text"
               id="form-device"
-              placeholder="e.g. iPhone 16"
+              placeholder="e.g. iPhone 16 or Snapdragon 8"
               class="w-full px-3.5 py-2.5 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 text-zinc-900"
             />
           </div>
@@ -111,7 +112,7 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
             <input
               type="text"
               id="form-os"
-              placeholder="e.g. iOS 27"
+              placeholder="e.g. iOS 27 or Android 16"
               class="w-full px-3.5 py-2.5 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 text-zinc-900"
             />
           </div>
@@ -132,7 +133,7 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
             <input
               type="text"
               id="form-jit"
-              placeholder="e.g. StikDebug"
+              placeholder="e.g. StikDebug (iOS) or Native (Android)"
               class="w-full px-3.5 py-2.5 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 text-zinc-900"
             />
           </div>
@@ -141,8 +142,8 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
             <input
               type="text"
               id="form-version"
-              value="0.1.0"
-              placeholder="0.1.0"
+              value="0.2.0"
+              placeholder="0.2.0"
               class="w-full px-3.5 py-2.5 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 text-zinc-900"
             />
           </div>
@@ -173,7 +174,7 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
           <textarea
             id="form-notes"
             rows="3"
-            placeholder="- Tested with StikDebug universal.js JIT attachment&#10;- Memory usage within stable limits"
+            placeholder="- Tested with StikDebug universal.js JIT attachment (iOS)&#10;- Memory usage within stable limits"
             class="w-full px-3.5 py-2.5 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-zinc-900/10 text-zinc-900 font-mono text-[11px] leading-relaxed"
           ></textarea>
         </div>
@@ -246,7 +247,7 @@ import GithubIcon from '../components/icons/GithubIcon.astro';
     const os = formOs.value.trim() || 'iOS 27';
     const fps = formFps.value.trim() || '60';
     const jit = formJit.value.trim() || 'StikDebug';
-    const version = formVersion?.value.trim() || '0.1.0';
+    const version = formVersion?.value.trim() || '0.2.0';
     const reporter = formReporter.value.trim() || 'shafilalam';
     const summary = formSummary.value.trim() || 'Game stuck on splash screen.';
     

@@ -9,6 +9,7 @@ import { getCollection } from 'astro:content';
 import { STATUS_DEFINITIONS, type CompatibilityStatus } from '../types/compatibility';
 import {
   Cpu,
+  Download,
   Layers,
   Smartphone,
   Laptop,
@@ -20,8 +21,8 @@ import {
 const allReports = await getCollection('compatibility');
 const totalReports = allReports.length;
 
-// iOS first, then newest, then alphabetical
-const platformRank = (platform: string) => (platform === 'iOS' ? 0 : 1);
+// iOS, then Android, then macOS, then newest, then alphabetical
+const platformRank = (platform: string) => (platform === 'iOS' ? 0 : platform === 'Android' ? 1 : 2);
 const sortedReports = [...allReports].sort(
   (a, b) =>
     platformRank(a.data.platform) - platformRank(b.data.platform) ||
@@ -41,17 +42,17 @@ const statusCounts = statusOrder.reduce((acc, st) => {
 const features = [
   {
     title: 'FEXCore',
-    description: 'ARM64 JIT compiler for iOS and macOS.',
+    description: 'ARM64 JIT compiler for iOS, Android, and macOS.',
     icon: 'cpu',
   },
   {
-    title: 'MoltenVK',
-    description: 'Converts Vulkan calls into Apple Metal.',
+    title: 'MoltenVK / Vulkan',
+    description: 'MoltenVK on Apple platforms and native Vulkan on Android.',
     icon: 'layers',
   },
   {
-    title: 'SwiftUI',
-    description: 'Native app for iOS and macOS.',
+    title: 'SwiftUI + Skip',
+    description: 'One SwiftUI codebase for iOS, macOS, and Android via Skip.',
     icon: 'smartphone',
   },
   {
@@ -62,7 +63,7 @@ const features = [
 ];
 ---
 
-<Layout title={`${SITE_CONFIG.name} - PS5 Emulator for iOS & macOS`}>
+<Layout title={`${SITE_CONFIG.name} - PS5 Emulator for iOS, Android & macOS`}>
   <Nav />
 
   <main class="max-w-[1100px] mx-auto px-6 pb-24 space-y-24">
@@ -71,19 +72,17 @@ const features = [
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center min-w-0">
         <div class="flex flex-col items-start gap-5 min-w-0">
           <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-zinc-900 leading-[1.1]">
-            PS5 Emulator for iOS & macOS
+            PS5 Emulator for iOS, Android & macOS
           </h1>
 
           <p class="text-lg md:text-xl text-zinc-600 leading-relaxed">
-            An open-source PlayStation 5 emulator forked from KytyPS5. Uses FEXCore for CPU translation, MoltenVK for graphics, and a native Swift app for iOS and macOS.
+            An open-source PlayStation 5 emulator forked from KytyPS5. Uses FEXCore for CPU translation and a shared SwiftUI UI across iOS, Android, and macOS.
           </p>
 
           <div class="flex gap-3 items-center flex-wrap pt-2">
-            <a href={SITE_CONFIG.links.downloadMacos} class="inline-flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-sm hover:bg-zinc-800 transition-all">
-              Download for macOS
-            </a>
-            <a href={SITE_CONFIG.links.downloadIos} class="inline-flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-sm hover:bg-zinc-800 transition-all">
-              Download for iOS
+            <a href="/metaspero-site/download" class="inline-flex items-center gap-2 bg-zinc-900 text-white px-6 py-3 rounded-full text-sm font-semibold shadow-sm hover:bg-zinc-800 transition-all">
+              <Download size={16} />
+              <span>Download</span>
             </a>
             <a
               href={SITE_CONFIG.links.github}
@@ -173,7 +172,7 @@ const features = [
         </div>
 
         <!-- Requirement Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- macOS -->
           <div class="bg-white rounded-xl p-5 border border-zinc-100/50">
             <div class="flex items-center gap-3 mb-3">
@@ -198,6 +197,19 @@ const features = [
               <li>&bull; JIT and extra memory permissions required</li>
             </ul>
           </div>
+
+          <!-- Android -->
+          <div class="bg-white rounded-xl p-5 border border-zinc-100/50">
+            <div class="flex items-center gap-3 mb-3">
+              <Gamepad2 size={18} class="text-zinc-700" />
+              <h3 class="font-semibold text-zinc-900">Android</h3>
+            </div>
+            <ul class="space-y-2 text-sm text-zinc-600">
+              <li>&bull; Snapdragon 8 Gen 2 or newer recommended</li>
+              <li>&bull; Android 12+ with Vulkan 1.3</li>
+              <li>&bull; 12 GB RAM for 3D games (8 GB for 2D)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -208,7 +220,7 @@ const features = [
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">In-Game Captures</h2>
           <p class="text-sm text-zinc-600 mt-2 max-w-2xl leading-relaxed">
-            Actual gameplay captures running directly on Apple Silicon devices.
+            Gameplay captures from iOS, Android, and macOS, with more test results in the compatibility database.
           </p>
         </div>
         <a
@@ -310,7 +322,7 @@ const features = [
         <div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Compatibility</h2>
           <p class="text-sm text-zinc-600 mt-2 max-w-2xl leading-relaxed">
-            Recent test reports on iOS and macOS. This list is separate from the upstream KytyPS5 list.
+            Recent test reports on iOS, Android, and macOS. This list is separate from the upstream KytyPS5 list.
           </p>
         </div>
         <a
@@ -413,7 +425,7 @@ const features = [
             <div class="text-xs font-mono text-zinc-500 mb-4">01</div>
             <h3 class="text-base font-semibold text-zinc-900 mb-2">Compile from Source</h3>
             <p class="text-sm text-zinc-600 leading-relaxed">
-              Build with CMake presets for iOS (<code class="font-mono text-xs">ios</code>) and native macOS (<code class="font-mono text-xs">macos-swiftui</code>) or in Xcode.
+              Build with CMake presets for iOS (<code class="font-mono text-xs">ios</code>), Android (<code class="font-mono text-xs">android-arm64</code>), and native macOS (<code class="font-mono text-xs">macos-swiftui</code>) or in Xcode.
             </p>
           </div>
         </div>
@@ -421,9 +433,9 @@ const features = [
         <div class="bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="text-xs font-mono text-zinc-500 mb-4">02</div>
-            <h3 class="text-base font-semibold text-zinc-900 mb-2">Sideload IPA</h3>
+            <h3 class="text-base font-semibold text-zinc-900 mb-2">Install & Sideload</h3>
             <p class="text-sm text-zinc-600 leading-relaxed">
-              Install the compiled or release IPA onto iOS using AltStore, SideStore, or TrollStore.
+              Install the iOS IPA with AltStore, SideStore, or TrollStore, or install the Android APK with <code class="font-mono text-xs">adb</code>.
             </p>
           </div>
         </div>
@@ -431,9 +443,9 @@ const features = [
         <div class="bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="text-xs font-mono text-zinc-500 mb-4">03</div>
-            <h3 class="text-base font-semibold text-zinc-900 mb-2">Enable JIT</h3>
+            <h3 class="text-base font-semibold text-zinc-900 mb-2">Enable JIT (iOS)</h3>
             <p class="text-sm text-zinc-600 leading-relaxed">
-              Attach the debugger with StikDebug running <code class="font-mono text-xs">universal.js</code> over LocalDevVPN before launching games.
+              On iOS, attach the debugger with StikDebug running <code class="font-mono text-xs">universal.js</code> over LocalDevVPN. Android runs FEXCore natively.
             </p>
           </div>
         </div>
@@ -466,14 +478,14 @@ const features = [
         <div class="border-b border-zinc-200/60 pb-4">
           <h3 class="text-base font-semibold text-zinc-900">Which operating systems and hardware are supported?</h3>
           <p class="text-sm text-zinc-600 mt-1 leading-relaxed">
-            iOS 18 to iOS 27 and macOS 26 are supported across Apple Silicon iPhone, Mac, and iPad.
+            iOS 18 to iOS 27 and macOS 26 run across Apple Silicon iPhone, Mac, and iPad. Android 12+ is supported on 64-bit ARM64 devices, with Snapdragon 8 Gen 2 or newer recommended.
           </p>
         </div>
 
         <div class="border-b border-zinc-200/60 pb-4">
           <h3 class="text-base font-semibold text-zinc-900">How is JIT activated on iOS?</h3>
           <p class="text-sm text-zinc-600 mt-1 leading-relaxed">
-            iOS requires StikDebug with the universal.js script running over LocalDevVPN to attach JIT.
+            iOS requires StikDebug with the universal.js script running over LocalDevVPN to attach JIT. Android builds run FEXCore natively and do not need a debugger.
           </p>
         </div>
 

@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '../config/site';
 const currentYear = new Date().getFullYear();
 
 const navLinks = [
+  { label: 'Download', href: '/metaspero-site/download' },
   { label: 'Compatibility', href: '/metaspero-site/compatibility' },
   { label: 'Submit Report', href: '/metaspero-site/report' },
   { label: 'Compile Guide', href: '/metaspero-site/docs/compile' },
@@ -32,7 +33,7 @@ const externalLinks = [
         <span>{SITE_CONFIG.name}</span>
       </a>
       <p class="text-sm text-zinc-600 leading-relaxed">
-        Experimental PlayStation 5 emulator for iOS and macOS, based on KytyPS5 with FEXCore and MoltenVK.
+        Experimental PlayStation 5 emulator for iOS, Android, and macOS, based on KytyPS5.
       </p>
     </div>
 

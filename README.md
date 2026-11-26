@@ -4,7 +4,7 @@ Source code for the official website, documentation, and game compatibility data
 
 ## About the Website
 
-This repository hosts the static site for Metaspero, an experimental PlayStation 5 emulator for Apple Silicon (iPhone, Mac, and iPad).
+This repository hosts the static site for Metaspero, an experimental PlayStation 5 emulator for Apple Silicon (iPhone, iPad, and Mac) and Android devices.
 
 The website provides:
 
@@ -14,15 +14,15 @@ The website provides:
 
 ## About the Emulator
 
-Metaspero is an experimental emulator that enables PlayStation 5 software to run on Apple Silicon hardware (iPhone, iPad, and Mac).
+Metaspero is an experimental emulator that enables PlayStation 5 software to run on Apple Silicon hardware (iPhone, iPad, and Mac) and Android devices.
 
 Key technical components:
 
 - Upstream Core: Forked directly from KytyPS5
-- CPU Translation: Custom fork of FEXCore 
+- CPU Translation: Custom fork of FEXCore for iOS, Android, and macOS
 - iOS JIT Execution: Uses StikDebug with the universal.js script
-- Graphics Subsystem: Using MoltenVK
-- User Interface: Native SwiftUI application
+- Graphics Subsystem: MoltenVK on Apple platforms and native Vulkan on Android
+- User Interface: Shared SwiftUI codebase for iOS/macOS, transpiled to Kotlin/Jetpack Compose on Android via Skip
 
 ## Tech Stack
 
@@ -36,6 +36,7 @@ Key technical components:
 
 - `src/pages/`: Astro pages and routes (home, compatibility directory, individual report pages, report builder, guides, and FAQ).
 - `src/content/compatibility/`: Individual Markdown files for each game report (validated via `src/content.config.ts`).
+- `src/content/docs/`: Markdown documentation pages, including the Apple and Android compile guides.
 - `src/config/site.ts`: Central site configuration for project name, links, and navigation.
 - `src/components/`: Reusable Astro components (navigation, footer, search table, badges).
 - `src/styles/global.css`: Base styles and Tailwind CSS configuration.
@@ -74,7 +75,7 @@ All game reports are managed using Astro Content Collections as individual Markd
 ---
 title: "Game Title"
 titleId: "PPSA01325"
-platform: "iOS" # "iOS" | "macOS"
+platform: "iOS" # "iOS" | "Android" | "macOS"
 status: "In game" # "Playable" | "In game" | "Main menu" | "Logo" | "Doesn't boot"
 testedDevice: "iPhone 18 Pro"
 osVersion: "iOS 27"

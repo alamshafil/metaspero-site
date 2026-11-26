@@ -7,15 +7,15 @@ import { SITE_CONFIG } from '../config/site';
 const faqs = [
   {
     q: `What is ${SITE_CONFIG.name}?`,
-    a: `${SITE_CONFIG.name} is an open-source PlayStation 5 emulator for Apple Silicon, with iOS as the primary target. It is forked from KytyPS5 and uses custom FEXCore for ARM64 Darwin JIT translation and MoltenVK for Vulkan-to-Metal graphics.`,
+    a: `${SITE_CONFIG.name} is an open-source PlayStation 5 emulator for Apple Silicon and ARM64 Android devices. It is forked from KytyPS5 and uses custom FEXCore for ARM64 JIT translation, MoltenVK for Vulkan-to-Metal graphics on Apple platforms, and native Vulkan on Android. The UI is shared SwiftUI, transpiled to Kotlin/Jetpack Compose on Android via Skip.`,
   },
   {
-    q: 'Which operating system versions and Apple Silicon hardware are supported?',
-    a: 'macOS requires an Apple Silicon Mac (M1 or newer, 16 GB RAM recommended, 8 GB for light 2D games). iOS/iPadOS requires an A-series or M-series chip with JIT enabled and 12 GB RAM recommended (8 GB for light 2D games).',
+    q: 'Which operating systems and hardware are supported?',
+    a: 'macOS requires an Apple Silicon Mac (M1 or newer, 16 GB RAM recommended, 8 GB for light 2D games). iOS/iPadOS requires an A-series or M-series chip with JIT enabled and 12 GB RAM recommended (8 GB for light 2D games). Android requires a 64-bit ARM64 device running Android 12+ with Vulkan 1.3, a Snapdragon 8 Gen 2 or newer with 12 GB RAM is recommended (8 GB for light 2D games).',
   },
   {
     q: 'Can running the emulator cause device freezes or crashes due to memory usage?',
-    a: 'Yes. PS5 emulation is highly experimental and memory intensive. Running out of unified memory can cause severe system lag, device freezes, or immediate process kills by iOS Jetsam. For 3D titles on iOS, the increased memory limit entitlement is strictly required.',
+    a: 'Yes. PS5 emulation is highly experimental and memory intensive. Running out of memory can cause severe system lag, device freezes, or immediate process kills by iOS Jetsam or the Android low-memory killer. For 3D titles on iOS, the increased memory limit entitlement is strictly required.',
   },
   {
     q: 'Where can I find the source code and git repositories?',
@@ -23,11 +23,15 @@ const faqs = [
   },
   {
     q: 'Why does the macOS version not use Rosetta 2?',
-    a: 'Upstream KytyPS5 relies on Rosetta 2 by compiling an x86_64 binary. Apple is expected to remove Rosetta 2 in a future macOS release (anticipated in macOS 28). This fork shares a unified ARM64 codebase across both iOS and macOS, running natively via FEXCore dynamic binary translation and MoltenVK Metal rendering.',
+    a: 'Upstream KytyPS5 relies on Rosetta 2 by compiling an x86_64 binary. Apple is expected to remove Rosetta 2 in a future macOS release (anticipated in macOS 28). This fork shares a unified ARM64 codebase across iOS, Android, and macOS, running natively via FEXCore dynamic binary translation, with MoltenVK Metal rendering on Apple platforms and native Vulkan on Android.',
   },
   {
     q: 'How does JIT activation work on iOS?',
     a: 'iOS requires Just-In-Time compilation to translate x86_64 code into ARM64 instructions at runtime. On iOS, JIT is attached using StikDebug with the universal.js script over LocalDevVPN.',
+  },
+  {
+    q: 'Does Android need a JIT workaround like iOS?',
+    a: 'No. Android allows native executable memory for apps, so FEXCore can run its ARM64 JIT directly without StikDebug or a debugger attachment.',
   },
   {
     q: 'What is the increased memory entitlement, and why is it needed?',
@@ -50,7 +54,7 @@ const faqs = [
 
 <Layout
   title={`FAQ - ${SITE_CONFIG.name}`}
-  description={`Frequently asked questions about ${SITE_CONFIG.name}, JIT, memory limits, and hardware.`}
+  description={`Frequently asked questions about ${SITE_CONFIG.name}, JIT, memory limits, and iOS, Android, and macOS hardware.`}
 >
   <Nav />
 
@@ -60,7 +64,7 @@ const faqs = [
         Frequently Asked Questions
       </h1>
       <p class="text-sm text-zinc-600 leading-relaxed">
-        Common questions about the project, iOS support, JIT requirements, and memory limits.
+        Common questions about the project, iOS and Android support, JIT requirements, and memory limits.
       </p>
     </div>
 

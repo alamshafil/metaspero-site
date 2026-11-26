@@ -34,3 +34,73 @@
     @apply text-zinc-600;
   }
 }
+
+@layer components {
+  .docs-content {
+    @apply text-sm text-zinc-700 leading-relaxed;
+  }
+
+  .docs-content > * + * {
+    @apply mt-4;
+  }
+
+  .docs-content > :first-child {
+    @apply mt-0;
+  }
+
+  .docs-content h2 {
+    @apply text-xl font-bold tracking-tight text-zinc-900 mt-10 mb-3;
+  }
+
+  .docs-content h3 {
+    @apply text-base font-semibold text-zinc-900 mt-6 mb-2;
+  }
+
+  .docs-content p {
+    @apply text-sm text-zinc-600 leading-relaxed;
+  }
+
+  .docs-content ul {
+    @apply list-disc list-inside text-sm text-zinc-600;
+  }
+
+  .docs-content ol {
+    @apply list-decimal list-inside text-sm text-zinc-600;
+  }
+
+  .docs-content li + li {
+    @apply mt-1.5;
+  }
+
+  .docs-content a {
+    @apply font-medium text-zinc-900 underline underline-offset-4 hover:text-zinc-600;
+  }
+
+  .docs-content code {
+    @apply font-mono text-xs bg-zinc-100 px-1 py-0.5 rounded;
+  }
+
+  .docs-content pre {
+    @apply bg-zinc-900 text-zinc-100 p-4 rounded-xl font-mono text-xs overflow-x-auto;
+  }
+
+  .docs-content pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .docs-content table {
+    @apply w-full text-left text-xs border-collapse;
+  }
+
+  .docs-content th {
+    @apply py-2 pr-4 border-b border-zinc-200 font-semibold text-zinc-900;
+  }
+
+  .docs-content td {
+    @apply py-2 pr-4 border-b border-zinc-100 text-zinc-600 align-top;
+  }
+
+  .docs-content strong {
+    @apply font-semibold text-zinc-900;
+  }
+}

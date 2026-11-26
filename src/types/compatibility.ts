@@ -1,5 +1,5 @@
 export type CompatibilityStatus = 'In game' | 'Main menu' | 'Logo' | "Doesn't boot";
-export type Platform = 'iOS' | 'macOS';
+export type Platform = 'iOS' | 'Android' | 'macOS';
 
 export interface GameReport {
   id: string;

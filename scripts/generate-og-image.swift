@@ -12,18 +12,19 @@ struct Config {
     static var title: String = "Metaspero"
 
     /// Subtitle directly below the title
-    static var subtitle: String = "PlayStation 5 Emulator for iOS & macOS"
+    static var subtitle: String = "PlayStation 5 Emulator for iOS, Android & macOS"
 
     /// Summary description text
-    static var description: String = "Open-source PS5 emulation with FEXCore ARM64 JIT, MoltenVK Metal backend & native SwiftUI."
+    static var description: String = "Open-source PS5 emulation with FEXCore ARM64 JIT, MoltenVK/Vulkan backends & shared SwiftUI via Skip."
 
     /// Tag badges shown beneath the description
     static var badges: [String] = [
         "iOS",
+        "Android",
         "macOS",
-        "Apple Silicon",
+        "FEXCore",
         "MoltenVK",
-        "FEXCore"
+        "Vulkan"
     ]
 
     /// Output destination file for the generated image

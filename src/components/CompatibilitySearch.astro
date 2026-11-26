@@ -4,8 +4,8 @@ import StatusBadge from './StatusBadge.astro';
 import { type CompatibilityStatus, type Platform } from '../types/compatibility';
 import { Search, ChevronRight } from '@lucide/astro';
 
-// iOS first, then newest, then alphabetical
-const platformRank = (platform: string) => (platform === 'iOS' ? 0 : 1);
+// iOS, then Android, then macOS, then newest, then alphabetical
+const platformRank = (platform: string) => (platform === 'iOS' ? 0 : platform === 'Android' ? 1 : 2);
 const reports = (await getCollection('compatibility')).sort(
   (a, b) =>
     platformRank(a.data.platform) - platformRank(b.data.platform) ||
@@ -14,7 +14,7 @@ const reports = (await getCollection('compatibility')).sort(
 );
 const totalReports = reports.length;
 const statuses: CompatibilityStatus[] = ['In game', 'Main menu', 'Logo', "Doesn't boot"];
-const platforms: Platform[] = ['iOS', 'macOS'];
+const platforms: Platform[] = ['iOS', 'Android', 'macOS'];
 ---
 
 <div class="space-y-6" id="compatibility-app">
